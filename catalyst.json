@@ -1,0 +1,14 @@
+{
+  "appsail": [
+    {
+      "source": ".",
+      "name": "AppSail"
+    }
+  ],
+  "slate": [
+    {
+      "name": "ARIOMS",
+      "source": "C:\\adioms\\ARIOMS"
+    }
+  ]
+}
