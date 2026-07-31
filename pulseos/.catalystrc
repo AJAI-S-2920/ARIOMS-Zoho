@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "61482000000018003",
+      "name": "pulseos",
+      "domain": {
+        "id": "50044517711",
+        "name": "pulseos-60080594340.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60080594340",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

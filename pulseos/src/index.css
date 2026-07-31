@@ -1,0 +1,185 @@
+/* ── Tailwind base layers ── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base reset / global styles ── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* Focus visible — accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500;
+  }
+
+  /* Scrollbar – webkit */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-500;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-200 dark:bg-primary-800 text-primary-900 dark:text-primary-100;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+}
+
+/* ── Reusable component utilities ── */
+@layer components {
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl;
+  }
+
+  .glass-card-dark {
+    @apply bg-slate-900/60 backdrop-blur-md border border-slate-700/50 rounded-2xl;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-heading {
+    @apply text-4xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white;
+  }
+
+  .section-subheading {
+    @apply text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+      text-sm font-semibold text-white rounded-xl
+      bg-gradient-to-r from-primary-600 to-primary-500
+      hover:from-primary-500 hover:to-primary-400
+      shadow-md hover:shadow-glow-primary
+      transition-all duration-200 active:scale-95 focus-visible:outline-2
+      focus-visible:outline-primary-500;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+      text-sm font-semibold text-slate-700 dark:text-slate-200 rounded-xl
+      bg-white/90 dark:bg-slate-800
+      border border-slate-200 dark:border-slate-700
+      hover:border-primary-300 dark:hover:border-primary-600
+      hover:text-primary-600 dark:hover:text-primary-400
+      shadow-sm hover:shadow-card
+      transition-all duration-200 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 text-sm rounded-xl
+      bg-white dark:bg-slate-800
+      border border-slate-200 dark:border-slate-700
+      text-slate-900 dark:text-slate-100
+      placeholder-slate-400 dark:placeholder-slate-500
+      focus:outline-none focus:ring-2 focus:ring-primary-500/40 focus:border-primary-400
+      transition-colors duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold rounded-full;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-700;
+  }
+
+  .badge-success {
+    @apply badge bg-success-100 text-success-700;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-100 text-red-700;
+  }
+
+  .badge-amber {
+    @apply badge bg-amber-100 text-amber-700;
+  }
+
+  .dark .badge-primary {
+    background-color: rgb(var(--tw-color-primary-950, 23 37 84) / 0.5);
+    color: theme('colors.primary.300');
+  }
+
+  .dark .badge-success {
+    background-color: rgb(5 46 22 / 0.5);
+    color: theme('colors.success.400');
+  }
+
+  .dark .badge-danger {
+    background-color: rgb(69 10 10 / 0.5);
+    color: theme('colors.red.400');
+  }
+
+  .dark .badge-amber {
+    background-color: rgb(67 20 7 / 0.4);
+    color: theme('colors.amber.400');
+  }
+}
+
+/* ── Custom utility layer ── */
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-health {
+    @apply bg-gradient-to-r from-primary-500 to-success-500 bg-clip-text text-transparent;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-dot-pattern {
+    background-image: radial-gradient(circle, rgba(59,130,246,0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}

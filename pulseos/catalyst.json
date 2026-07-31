@@ -1,0 +1,38 @@
+{
+  "name": "arioms",
+  "version": "1.0.0",
+  "environment": {
+    "ZC_APP_NAME": "ARIOMS",
+    "ZC_ENV": "development",
+    "LOG_LEVEL": "info",
+    "DEFAULT_PAGE_SIZE": "20",
+    "MAX_PAGE_SIZE": "100"
+  },
+  "functions": {
+    "auth/login": "catalyst/functions/auth/login.js",
+    "auth/register": "catalyst/functions/auth/register.js",
+    "auth/forgot-password": "catalyst/functions/auth/forgot-password.js",
+    "patients/list": "catalyst/functions/patients/list.js",
+    "patients/get": "catalyst/functions/patients/get.js",
+    "patients/create": "catalyst/functions/patients/create.js",
+    "appointments/list": "catalyst/functions/appointments/list.js",
+    "appointments/create": "catalyst/functions/appointments/create.js",
+    "prescriptions/create": "catalyst/functions/prescriptions/create.js",
+    "reports/list": "catalyst/functions/reports/list.js",
+    "queue/list": "catalyst/functions/queue/list.js",
+    "notifications/list": "catalyst/functions/notifications/list.js",
+    "analytics/summary": "catalyst/functions/analytics/summary.js"
+  },
+  "appsail": [
+    {
+      "source": ".",
+      "name": "pulseos"
+    }
+  ],
+  "slate": [
+    {
+      "name": "pulseos",
+      "source": "C:\\zoho 1\\pulseos\\dist"
+    }
+  ]
+}
